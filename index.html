@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>いろどり 文法 - Belajar Bunpou Irodori</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-soft: #fafafa;
+      --text-main: #222629;
+      --text-muted: #5f666d;
+      --border-light: #e6e8eb;
+      --pink-edge: #f8bbd0;
+
+      /* Tema Level */
+      --accent: #f48fb1;
+      --accent-soft: #fff0f5;
+      --accent-border: #f8bbd0;
+      --accent-text: #9c2b54;
+    }
+
+    body.theme-a1 {
+      --accent: #f48fb1;
+      --accent-soft: #fff0f5;
+      --accent-border: #f8bbd0;
+      --accent-text: #9c2b54;
+    }
+
+    body.theme-a2-1 {
+      --accent: #ffb74d;
+      --accent-soft: #fff7eb;
+      --accent-border: #ffe0b2;
+      --accent-text: #9c5200;
+    }
+
+    body.theme-a2-2 {
+      --accent: #fdd835;
+      --accent-soft: #fffdf0;
+      --accent-border: #fff59d;
+      --accent-text: #7a6200;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      scroll-behavior: auto;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body {
+      border: 6px solid var(--pink-edge);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      min-height: calc(100vh - 12px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= HALAMAN UTAMA ================= */
+    #home-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 44px 0;
+      position: relative;
+    }
+
+    .home-ornaments {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
+    .ornament {
+      position: absolute;
+      font-size: clamp(2.4rem, 6.2vw, 3.5rem);
+      opacity: 0.92;
+      line-height: 1;
+    }
+
+    /* Baris atas */
+    .orn-1  { top: 2%;  left: 3%;  } /* 🚗 */
+    .orn-2  { top: 2%;  left: 22%; } /* 🌸 */
+    .orn-3  { top: 2%;  left: 43%; } /* ⛩️ */
+    .orn-4  { top: 2%;  right: 22%;} /* ☀️ */
+    .orn-5  { top: 2%;  right: 3%; } /* 🗻 */
+
+    /* Baris tengah atas (sekitar judul いろどり 文法) */
+    .orn-6  { top: 14%; left: 4%;  } /* 👓 */
+    .orn-7  { top: 15%; left: 24%; } /* 💻 */
+    .orn-8  { top: 15%; right: 24%;} /* 🏢 */
+    .orn-9  { top: 14%; right: 4%; } /* 🍱 */
+
+    /* Baris tengah (mengapit area judul & tombol) */
+    .orn-10 { top: 27%; left: 2%;  } /* 🚆 */
+    .orn-11 { top: 27%; right: 2%; } /* 🏠 */
+    .orn-12 { top: 41%; left: 2%;  } /* 🛒 */
+    .orn-13 { top: 41%; right: 2%; } /* 🌿 */
+    .orn-14 { top: 55%; left: 2%;  } /* ☕ */
+    .orn-15 { top: 55%; right: 2%; } /* 📘 */
+
+    /* Baris bawah (mengisi ruang kosong di bawah tombol) */
+    .orn-16 { bottom: 16%; left: 4%;  } /* ☂️ */
+    .orn-17 { bottom: 17%; left: 25%; } /* 🍜 */
+    .orn-18 { bottom: 17%; right: 25%;} /* 🎒 */
+    .orn-19 { bottom: 16%; right: 4%; } /* 🚲 */
+
+    /* Baris paling bawah */
+    .orn-20 { bottom: 2%;  left: 3%;  } /* 🍙 */
+    .orn-21 { bottom: 2%;  left: 22%; } /* 📷 */
+    .orn-22 { bottom: 2%;  left: 43%; } /* 🎵 */
+    .orn-23 { bottom: 2%;  right: 22%;} /* 🎁 */
+    .orn-24 { bottom: 2%;  right: 3%; } /* 🌈 */
+
+    .home-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-title {
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      user-select: none;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .logo-title span:nth-child(1) { color: #f06292; } /* い - Pink */
+    .logo-title span:nth-child(2) { color: #ffa726; } /* ろ - Oranye */
+    .logo-title span:nth-child(3) { color: #fbc02d; } /* ど - Kuning */
+    .logo-title span:nth-child(4) { color: #66bb6a; } /* り - Hijau */
+
+    .logo-subtitle {
+      font-size: clamp(2.2rem, 6.5vw, 3rem);
+      font-weight: 800;
+      color: #111111;
+      letter-spacing: 0.14em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .logo-sub-en {
+      font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+      font-weight: 700;
+      color: #33383d;
+      letter-spacing: 0.12em;
+      margin-bottom: 34px;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .level-list {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .level-btn {
+      width: 100%;
+      padding: 20px 24px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background-color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .level-btn:active {
+      transform: scale(0.99);
+    }
+
+    .level-btn.btn-a1 {
+      background-color: #fff4f8;
+      border-color: #f8bbd0;
+      color: #880e4f;
+    }
+    .level-btn.btn-a1:hover {
+      background-color: #ffe9f1;
+    }
+
+    .level-btn.btn-a2-1 {
+      background-color: #fff8ee;
+      border-color: #ffe0b2;
+      color: #8d4900;
+    }
+    .level-btn.btn-a2-1:hover {
+      background-color: #fff1dc;
+    }
+
+    .level-btn.btn-a2-2 {
+      background-color: #fffde8;
+      border-color: #fff59d;
+      color: #6d5800;
+    }
+    .level-btn.btn-a2-2:hover {
+      background-color: #fff9cf;
+    }
+
+    .level-btn-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .level-btn-meta {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .level-arrow {
+      font-size: 1.25rem;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+
+    /* ================= TOP HEADER NAVIGASI ================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--accent-border);
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .nav-pill-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .nav-pill-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .nav-pill-btn.menu-btn {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    /* ================= DAFTAR SUBJUDUL BUNPOU ================= */
+    .chapter-group {
+      margin-bottom: 24px;
+    }
+
+    .chapter-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 10px;
+    }
+
+    .bunpou-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bunpou-item-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background-color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .bunpou-item-btn:hover {
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+    }
+
+    .bunpou-item-pattern {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bunpou-item-index {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ================= DETAIL BUNPOU (1 PER SATU) ================= */
+    #detail-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-card {
+      background-color: #ffffff;
+      border: 2px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .detail-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .detail-chapter-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .detail-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .detail-pattern {
+      font-size: clamp(1.3rem, 4vw, 1.65rem);
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px dashed var(--accent-border);
+      line-height: 1.45;
+    }
+
+    .detail-section {
+      margin-bottom: 18px;
+    }
+
+    .detail-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    .detail-text {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .example-box {
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .example-jp {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .example-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .note-box {
+      background-color: #f9fafb;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    /* ================= TOMBOL BACK & NEXT (KANAN BAWAH) ================= */
+    .bottom-nav {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--accent-border);
+      transition: opacity 0.12s ease, background-color 0.12s ease;
+    }
+
+    .step-btn.back-btn {
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    .step-btn.back-btn:hover:not(:disabled) {
+      background-color: var(--accent-soft);
+    }
+
+    .step-btn.next-btn {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .step-btn.next-btn:hover:not(:disabled) {
+      background-color: var(--accent-border);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        border-width: 5px;
+      }
+      .app-container {
+        padding: 18px 16px 36px;
+        min-height: calc(100vh - 10px);
+      }
+      .detail-card {
+        padding: 20px 16px;
+      }
+      .step-btn {
+        padding: 10px 18px;
+      }
+      .ornament {
+        font-size: 2.15rem;
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ================= HALAMAN UTAMA ================= -->
+    <main id="home-view">
+      <div class="home-ornaments" aria-hidden="true">
+        <span class="ornament orn-1">🚗</span>
+        <span class="ornament orn-2">🌸</span>
+        <span class="ornament orn-3">⛩️</span>
+        <span class="ornament orn-4">☀️</span>
+        <span class="ornament orn-5">🗻</span>
+        <span class="ornament orn-6">👓</span>
+        <span class="ornament orn-7">💻</span>
+        <span class="ornament orn-8">🏢</span>
+        <span class="ornament orn-9">🍱</span>
+        <span class="ornament orn-10">🚆</span>
+        <span class="ornament orn-11">🏠</span>
+        <span class="ornament orn-12">🛒</span>
+        <span class="ornament orn-13">🌿</span>
+        <span class="ornament orn-14">☕</span>
+        <span class="ornament orn-15">📘</span>
+        <span class="ornament orn-16">☂️</span>
+        <span class="ornament orn-17">🍜</span>
+        <span class="ornament orn-18">🎒</span>
+        <span class="ornament orn-19">🚲</span>
+        <span class="ornament orn-20">🍙</span>
+        <span class="ornament orn-21">📷</span>
+        <span class="ornament orn-22">🎵</span>
+        <span class="ornament orn-23">🎁</span>
+        <span class="ornament orn-24">🌈</span>
+      </div>
+
+      <div class="home-content">
+        <div class="logo-title" aria-label="いろどり">
+          <span>い</span><span>ろ</span><span>ど</span><span>り</span>
+        </div>
+        <div class="logo-subtitle">文法</div>
+        <div class="logo-sub-en">BUNPOU📖</div>
+
+        <div class="level-list">
+          <button type="button" class="level-btn btn-a1" onclick="selectLevel('a1')">
+            <div>
+              <span class="level-btn-title">A1 Nyuumon</span>
+              <span class="level-btn-meta">Bab 1 - 18</span>
+            </div>
+            <span class="level-arrow">→</span>
+          </button>
+
+          <button type="button" class="level-btn btn-a2-1" onclick="selectLevel('a2_1')">
+            <div>
+              <span class="level-btn-title">A2 Shokyuu 1</span>
+              <span class="level-btn-meta">Bab 1 - 18</span>
+            </div>
+            <span class="level-arrow">→</span>
+          </button>
+
+          <button type="button" class="level-btn btn-a2-2" onclick="selectLevel('a2_2')">
+            <div>
+              <span class="level-btn-title">A2 Shokyuu 2</span>
+              <span class="level-btn-meta">Bab 1 - 18</span>
+            </div>
+            <span class="level-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= HALAMAN DAFTAR SUBJUDUL BUNPOU ================= -->
+    <section id="list-view" class="hidden">
+      <header class="top-bar">
+        <span id="list-level-badge" class="level-badge">A1 Nyuumon</span>
+        <div class="top-actions">
+          <button type="button" class="nav-pill-btn menu-btn" onclick="goMenu()">Menu</button>
+        </div>
+      </header>
+
+      <div id="bunpou-list-container"></div>
+    </section>
+
+    <!-- ================= HALAMAN PENJELASAN BUNPOU ================= -->
+    <section id="detail-view" class="hidden">
+      <header class="top-bar">
+        <span id="detail-level-badge" class="level-badge">A1 Nyuumon</span>
+        <div class="top-actions">
+          <button type="button" class="nav-pill-btn" onclick="goBackToList()">Kembali</button>
+          <button type="button" class="nav-pill-btn menu-btn" onclick="goMenu()">Menu</button>
+        </div>
+      </header>
+
+      <article class="detail-card">
+        <div class="detail-meta-row">
+          <span id="detail-chapter" class="detail-chapter-tag"></span>
+          <span id="detail-counter" class="detail-counter"></span>
+        </div>
+
+        <h1 id="detail-pattern" class="detail-pattern"></h1>
+
+        <div class="detail-section">
+          <div class="detail-label">Fungsi</div>
+          <p id="detail-fungsi" class="detail-text"></p>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-label">Contoh</div>
+          <div class="example-box">
+            <div id="detail-contoh-jp" class="example-jp"></div>
+            <div id="detail-contoh-sub" class="example-sub"></div>
+          </div>
+        </div>
+
+        <div id="detail-catatan-wrap" class="detail-section hidden">
+          <div class="detail-label">Catatan</div>
+          <div id="detail-catatan" class="note-box"></div>
+        </div>
+      </article>
+
+      <div class="bottom-nav">
+        <button type="button" id="btn-prev" class="step-btn back-btn" onclick="prevBunpou()">Back</button>
+        <button type="button" id="btn-next" class="step-btn next-btn" onclick="nextBunpou()">Next</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const BUNPOU_DATA = {
+      a1: {
+        title: "A1 Nyuumon",
+        themeClass: "theme-a1",
+        items: [
+          {
+            chapter: "Bab 1–3: Perkenalan Diri, Bahasa, & Keluarga",
+            pattern: "KB1 は KB2 です (~wa ~desu)",
+            fungsi: "Menyatakan identitas, nama, asal negara, atau status.",
+            contohJp: "わたしは ラニ です。",
+            contohSub: "Watashi wa Rani desu. — Saya Rani.",
+            catatan: "Partikel は dibaca wa. Bentuk negatifnya adalah じゃ ありません (ja arimasen)."
+          },
+          {
+            chapter: "Bab 1–3: Perkenalan Diri, Bahasa, & Keluarga",
+            pattern: "KB の KB (~no ~)",
+            fungsi: "Menyatakan kepemilikan, asal instansi, atau hubungan antar-kata benda.",
+            contohJp: "日本語 の 先生",
+            contohSub: "Nihongo no sensei — Guru bahasa Jepang.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 1–3: Perkenalan Diri, Bahasa, & Keluarga",
+            pattern: "KK-ます / KK-ません (~masu / ~masen)",
+            fungsi: "Menyatakan kemampuan atau kebiasaan berbahasa secara positif maupun negatif.",
+            contohJp: "インドネシア語 が できます。",
+            contohSub: "Indoneshiago ga dekimasu. — Bisa bahasa Indonesia.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 4–6: Makanan, Minuman, & Restoran",
+            pattern: "KB を KK-ます (~o ~masu)",
+            fungsi: "Menunjukkan objek dari suatu tindakan (makan, minum, membeli).",
+            contohJp: "パン を 食べます。",
+            contohSub: "Pan o tabemasu. — Makan roti.",
+            catatan: "Partikel を dibaca o."
+          },
+          {
+            chapter: "Bab 4–6: Makanan, Minuman, & Restoran",
+            pattern: "KB1 と KB2 (~to ~)",
+            fungsi: "Menghubungkan dua kata benda (\"dan\").",
+            contohJp: "コーヒー と ケーキ を ください。",
+            contohSub: "Koohii to keeki o kudasai. — Tolong kopi dan kue.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 4–6: Makanan, Minuman, & Restoran",
+            pattern: "KB が 好きです / 苦手です (~ga suki desu / nigate desu)",
+            fungsi: "Menyatakan kesukaan atau ketidakmampuan/ketidaksukaan terhadap sesuatu.",
+            contohJp: "魚 が 好きです。",
+            contohSub: "Sakana ga suki desu. — Suka ikan.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 7–9: Rumah, Kamar, & Aktivitas Sehari-hari",
+            pattern: "Tempat に KB が あります / います (~ni ~ga arimasu / imasu)",
+            fungsi: "Menyatakan keberadaan benda mati (あります) atau makhluk hidup (います).",
+            contohJp: "部屋 に テレビ が あります。",
+            contohSub: "Heya ni terebi ga arimasu. — Di kamar ada televisi.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 7–9: Rumah, Kamar, & Aktivitas Sehari-hari",
+            pattern: "Waktu に KK-ます (~ni ~masu)",
+            fungsi: "Menunjukkan waktu spesifik dilakukannya aktivitas.",
+            contohJp: "6時 に 起きます。",
+            contohSub: "Roku-ji ni okimasu. — Bangun pada pukul 6.",
+            catatan: "Kata waktu relatif seperti kyou (hari ini) atau mainichi (setiap hari) tidak memakai に."
+          },
+          {
+            chapter: "Bab 10–14: Jadwal, Transportasi, Kota, & Belanja",
+            pattern: "Tempat1 から Tempat2 まで (~kara ~made)",
+            fungsi: "Menyatakan titik awal (\"dari\") dan titik akhir (\"sampai\") waktu maupun jarak.",
+            contohJp: "うち から 駅 まで 歩きます。",
+            contohSub: "Uchi kara eki made arukimasu. — Berjalan kaki dari rumah sampai stasiun.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 10–14: Jadwal, Transportasi, Kota, & Belanja",
+            pattern: "Alat Transportasi で Tempat へ 行きます (~de ~e ikimasu)",
+            fungsi: "Menyatakan sarana transportasi (で) dan arah tujuan (へ atau に).",
+            contohJp: "電車 で 東京 へ 行きます。",
+            contohSub: "Densha de Toukyou e ikimasu. — Pergi ke Tokyo naik kereta.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 10–14: Jadwal, Transportasi, Kota, & Belanja",
+            pattern: "KK-ましょう / KK-ませんか (~mashou / ~masen ka)",
+            fungsi: "Mengajak orang lain melakukan sesuatu bersama (~mashou lebih langsung, ~masen ka lebih halus).",
+            contohJp: "一緒に 昼ごはん を 食べませんか。",
+            contohSub: "Issho ni hirugohan o tabemasen ka. — Maukah makan siang bersama?",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 15–18: Liburan, Kesehatan, & Pengalaman",
+            pattern: "KS-い / KS-な (Bentuk Lampau: ~katta desu / ~deshita)",
+            fungsi: "Menceritakan kesan atau keadaan yang sudah berlalu.",
+            contohJp: "旅行 は 楽しかったです。",
+            contohSub: "Ryokou wa tanoshikatta desu. — Perjalanannya menyenangkan.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 15–18: Liburan, Kesehatan, & Pengalaman",
+            pattern: "KK-たいです (~tai desu)",
+            fungsi: "Menyatakan keinginan untuk melakukan suatu tindakan (menghilangkan ます lalu menambah たいです).",
+            contohJp: "日本 の お城 を 見たいです。",
+            contohSub: "Nihon no oshiro o mitai desu. — Ingin melihat kastel Jepang.",
+            catatan: ""
+          }
+        ]
+      },
+
+      a2_1: {
+        title: "A2 Shokyuu 1",
+        themeClass: "theme-a2-1",
+        items: [
+          {
+            chapter: "Bab 1–3: Perkenalan Lanjutan, Keluarga, & Musim",
+            pattern: "KK-て います (~te imasu)",
+            fungsi: "Menyatakan tempat tinggal saat ini, pekerjaan rutin, atau keadaan yang berlangsung.",
+            contohJp: "大阪 に 住んでいます。",
+            contohSub: "Oosaka ni sunde imasu. — Tinggal di Osaka.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 1–3: Perkenalan Lanjutan, Keluarga, & Musim",
+            pattern: "KB1 は KB2 より KS です (~wa ~yori ~desu)",
+            fungsi: "Membandingkan dua hal (\"KB1 lebih [kata sifat] daripada KB2\").",
+            contohJp: "8月 は 7月 より 暑いです。",
+            contohSub: "Hachi-gatsu wa shichi-gatsu yori atsui desu. — Bulan Agustus lebih panas daripada bulan Juli.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 4–6: Cuaca, Rencana, & Bantuan",
+            pattern: "Bentuk Biasa + でしょう (~deshou)",
+            fungsi: "Menyatakan perkiraan atau ramalan (misalnya cuaca atau situasi).",
+            contohJp: "明日 は 雨 が 降る でしょう。",
+            contohSub: "Ashita wa ame ga furu deshou. — Besok kemungkinan akan turun hujan.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 4–6: Cuaca, Rencana, & Bantuan",
+            pattern: "KK-て ください / KK-て もらえますか (~te kudasai / ~te moraemasu ka)",
+            fungsi: "Meminta tolong; ~te moraemasu ka jauh lebih sopan untuk meminta bantuan.",
+            contohJp: "ちょっと 手伝って もらえますか。",
+            contohSub: "Chotto tetsudatte moraemasu ka. — Bisakah minta tolong bantu sebentar?",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 7–10: Aturan, Pengalaman, & Kuliner",
+            pattern: "KK-て も いいです / KK-て は いけません (~te mo ii desu / ~te wa ikemasen)",
+            fungsi: "Menyatakan izin (\"boleh...\") dan larangan (\"tidak boleh...\").",
+            contohJp: "ここで 写真 を 撮っても いいですか。",
+            contohSub: "Koko de shashin o tottemo ii desu ka. — Bolehkah memotret di sini?",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 7–10: Aturan, Pengalaman, & Kuliner",
+            pattern: "KK-た ことが あります (~ta koto ga arimasu)",
+            fungsi: "Menyatakan pengalaman pernah melakukan sesuatu di masa lalu.",
+            contohJp: "富士山 に 登った ことが あります。",
+            contohSub: "Fujisan ni nobotta koto ga arimasu. — Pernah mendaki Gunung Fuji.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 11–14: Perjalanan, Masalah, & Kesehatan",
+            pattern: "Bentuk Biasa + んです (~n desu)",
+            fungsi: "Menjelaskan alasan, kondisi, atau latar belakang masalah (pada KB dan KS-な ditambah な).",
+            contohJp: "頭 が 痛い んです。",
+            contohSub: "Atama ga itai n desu. — Kepala saya sakit, soalnya.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 11–14: Perjalanan, Masalah, & Kesehatan",
+            pattern: "KK-た 方が いいです / KK-ない 方が いいです (~ta hou ga ii desu)",
+            fungsi: "Memberikan saran atau anjuran kepada lawan bicara.",
+            contohJp: "早く 寝た 方が いいですよ。",
+            contohSub: "Hayaku neta hou ga ii desu yo. — Sebaiknya tidur lebih cepat, lho.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 15–18: Kehidupan Sosial, Hobi, & Masa Depan",
+            pattern: "KK-辞書形 ことが できます (~koto ga dekimasu)",
+            fungsi: "Menyatakan kemampuan atau hal yang dimungkinkan dilakukan.",
+            contohJp: "漢字 を 読む ことが できます。",
+            contohSub: "Kanji o yomu koto ga dekimasu. — Bisa membaca kanji.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 15–18: Kehidupan Sosial, Hobi, & Masa Depan",
+            pattern: "Bentuk Biasa + と 思います (~to omoimasu)",
+            fungsi: "Menyatakan pendapat, kesan, atau rencana pribadi.",
+            contohJp: "日本 の 生活 は 便利だ と 思います。",
+            contohSub: "Nihon no seikatsu wa benri da to omoimasu. — Menurut saya kehidupan di Jepang praktis.",
+            catatan: ""
+          }
+        ]
+      },
+
+      a2_2: {
+        title: "A2 Shokyuu 2",
+        themeClass: "theme-a2-2",
+        items: [
+          {
+            chapter: "Bab 1–3: Pertemuan, Kunjungan, & Makanan",
+            pattern: "KK-て から (~te kara)",
+            fungsi: "Menyatakan urutan kejadian (\"setelah melakukan..., lalu...\").",
+            contohJp: "手 を 洗ってから、食べます。",
+            contohSub: "Te o aratte kara, tabemasu. — Setelah mencuci tangan, makan.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 1–3: Pertemuan, Kunjungan, & Makanan",
+            pattern: "KS-い → そうな / KS-な → そうな (~sou na)",
+            fungsi: "Menyatakan kesan atau dugaan berdasarkan tampilan visual luar.",
+            contohJp: "おいしそうな 料理 ですね。",
+            contohSub: "Oishisou na ryouri desu ne. — Masakannya kelihatan enak, ya.",
+            catatan: "Kata sifat いい berubah menjadi よさそうな (yosasou na)."
+          },
+          {
+            chapter: "Bab 4–6: Belanja, Barang, & Keadaan Benda",
+            pattern: "Pasangan Tadoushi & Jidoushi + て います (~te imasu)",
+            fungsi: "Membedakan tindakan aktif (を + tadoushi) dengan hasil keadaan yang terlihat (が + jidoushi + ています).",
+            contohJp: "窓 が 開いています。",
+            contohSub: "Mado ga aite imasu. — Jendela dalam keadaan terbuka.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 4–6: Belanja, Barang, & Keadaan Benda",
+            pattern: "KS-い → すぎます / KK-ます → すぎます (~sugimasu)",
+            fungsi: "Menyatakan sesuatu yang berlebihan (\"terlalu...\").",
+            contohJp: "この ズボン は 大きすぎます。",
+            contohSub: "Kono zubon wa ookisugimasu. — Celana ini terlalu besar.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 7–10: Tempat Kerja, Jadwal, & Instruksi",
+            pattern: "KK-辞書形 前に / KK-た 後で (~mae ni / ~ato de)",
+            fungsi: "Menyatakan urutan waktu sebelum atau sesudah suatu kegiatan.",
+            contohJp: "仕事 を 始める 前に、朝礼 が あります。",
+            contohSub: "Shigoto o hajimeru mae ni, chourei ga arimasu. — Sebelum memulai kerja, ada apel pagi.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 7–10: Tempat Kerja, Jadwal, & Instruksi",
+            pattern: "KK-ない で (~nai de)",
+            fungsi: "Menyatakan melakukan suatu hal tanpa melakukan hal lainnya.",
+            contohJp: "辞書 を 見ないで、読んで ください。",
+            contohSub: "Jisho o minai de, yonde kudasai. — Tolong baca tanpa melihat kamus.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 11–14: Kemajuan, Pengandaian, & Fasilitas",
+            pattern: "Durasi + に なります (~ni narimasu)",
+            fungsi: "Menyatakan lama waktu yang telah berlalu hingga saat ini.",
+            contohJp: "日本 に 来て、半年 に なります。",
+            contohSub: "Nihon ni kite, hantoshi ni narimasu. — Sudah setengah tahun sejak datang ke Jepang.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 11–14: Kemajuan, Pengandaian, & Fasilitas",
+            pattern: "KK-た / KS + ら (~tara)",
+            fungsi: "Menyatakan syarat atau pengandaian (\"jika/kalau...\").",
+            contohJp: "時間 が あったら、遊び に 来て ください。",
+            contohSub: "Jikan ga attara, asobi ni kite kudasai. — Kalau ada waktu, silakan datang bermain.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 15–18: Tujuan, Perubahan, & Rencana Masa Depan",
+            pattern: "KK-辞書形 / KB の + ために (~tame ni)",
+            fungsi: "Menyatakan tujuan atau maksud yang jelas dari suatu usaha.",
+            contohJp: "将来 の ために、貯金 して います。",
+            contohSub: "Shourai no tame ni, chokin shite imasu. — Saya menabung demi masa depan.",
+            catatan: ""
+          },
+          {
+            chapter: "Bab 15–18: Tujuan, Perubahan, & Rencana Masa Depan",
+            pattern: "KB / KS-な + に なります & KS-い → く なります",
+            fungsi: "Menyatakan perubahan situasi, kemampuan, atau pilihan.",
+            contohJp: "日本語 が 上手 に なりましたね。",
+            contohSub: "Nihongo ga jouzu ni narimashita ne. — Bahasa Jepangnya sudah menjadi mahir, ya.",
+            catatan: ""
+          }
+        ]
+      }
+    };
+
+    let currentLevelKey = null;
+    let currentItemIndex = 0;
+
+    const homeView = document.getElementById("home-view");
+    const listView = document.getElementById("list-view");
+    const detailView = document.getElementById("detail-view");
+
+    function showOnlyView(viewToShow) {
+      homeView.classList.add("hidden");
+      listView.classList.add("hidden");
+      detailView.classList.add("hidden");
+      viewToShow.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function applyTheme(levelKey) {
+      document.body.classList.remove("theme-a1", "theme-a2-1", "theme-a2-2");
+      if (levelKey && BUNPOU_DATA[levelKey]) {
+        document.body.classList.add(BUNPOU_DATA[levelKey].themeClass);
+      }
+    }
+
+    function goMenu() {
+      currentLevelKey = null;
+      currentItemIndex = 0;
+      applyTheme(null);
+      showOnlyView(homeView);
+    }
+
+    function selectLevel(levelKey) {
+      currentLevelKey = levelKey;
+      currentItemIndex = 0;
+      applyTheme(levelKey);
+      renderList();
+      showOnlyView(listView);
+    }
+
+    function renderList() {
+      const levelData = BUNPOU_DATA[currentLevelKey];
+      document.getElementById("list-level-badge").textContent = levelData.title;
+
+      const container = document.getElementById("bunpou-list-container");
+      container.innerHTML = "";
+
+      const groups = [];
+      const groupMap = {};
+
+      levelData.items.forEach((item, index) => {
+        if (!groupMap[item.chapter]) {
+          groupMap[item.chapter] = [];
+          groups.push({ chapter: item.chapter, entries: groupMap[item.chapter] });
+        }
+        groupMap[item.chapter].push({ item, index });
+      });
+
+      groups.forEach((group) => {
+        const groupEl = document.createElement("div");
+        groupEl.className = "chapter-group";
+
+        const heading = document.createElement("div");
+        heading.className = "chapter-heading";
+        heading.textContent = group.chapter;
+        groupEl.appendChild(heading);
+
+        const itemsWrapper = document.createElement("div");
+        itemsWrapper.className = "bunpou-items";
+
+        group.entries.forEach(({ item, index }) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bunpou-item-btn";
+          btn.onclick = () => openBunpou(index);
+
+          const patternSpan = document.createElement("span");
+          patternSpan.className = "bunpou-item-pattern";
+          patternSpan.textContent = item.pattern;
+
+          const idxSpan = document.createElement("span");
+          idxSpan.className = "bunpou-item-index";
+          idxSpan.textContent = `${index + 1} / ${levelData.items.length}`;
+
+          btn.appendChild(patternSpan);
+          btn.appendChild(idxSpan);
+          itemsWrapper.appendChild(btn);
+        });
+
+        groupEl.appendChild(itemsWrapper);
+        container.appendChild(groupEl);
+      });
+    }
+
+    function openBunpou(index) {
+      currentItemIndex = index;
+      renderDetail();
+      showOnlyView(detailView);
+    }
+
+    function renderDetail() {
+      const levelData = BUNPOU_DATA[currentLevelKey];
+      const item = levelData.items[currentItemIndex];
+      const total = levelData.items.length;
+
+      document.getElementById("detail-level-badge").textContent = levelData.title;
+      document.getElementById("detail-chapter").textContent = item.chapter;
+      document.getElementById("detail-counter").textContent = `${currentItemIndex + 1} dari ${total}`;
+      document.getElementById("detail-pattern").textContent = item.pattern;
+      document.getElementById("detail-fungsi").textContent = item.fungsi;
+      document.getElementById("detail-contoh-jp").textContent = item.contohJp;
+      document.getElementById("detail-contoh-sub").textContent = item.contohSub;
+
+      const catatanWrap = document.getElementById("detail-catatan-wrap");
+      const catatanBox = document.getElementById("detail-catatan");
+      if (item.catatan && item.catatan.trim() !== "") {
+        catatanBox.textContent = item.catatan;
+        catatanWrap.classList.remove("hidden");
+      } else {
+        catatanBox.textContent = "";
+        catatanWrap.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = currentItemIndex === 0;
+      document.getElementById("btn-next").disabled = currentItemIndex === total - 1;
+    }
+
+    function goBackToList() {
+      renderList();
+      showOnlyView(listView);
+    }
+
+    function prevBunpou() {
+      if (currentItemIndex > 0) {
+        currentItemIndex--;
+        renderDetail();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }
+
+    function nextBunpou() {
+      const total = BUNPOU_DATA[currentLevelKey].items.length;
+      if (currentItemIndex < total - 1) {
+        currentItemIndex++;
+        renderDetail();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }
+  </script>
+</body>
+</html>
